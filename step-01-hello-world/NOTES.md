@@ -2,7 +2,9 @@ https://learn-mcp-step-01.doha-iqbal-jahangir.workers.dev/mcp
 
 # Step 01: Hello World — notes
 
-> ✍️ **Replace this line in your own words:** two or three sentences on what you built and the choices you made (for example: why `createMcpHandler` is created once, why `createServer()` builds a fresh `McpServer` per request, why the tools' descriptions are written as prompts).
+## What I built and the choices I made
+
+I built a minimal remote MCP server for Stockroom's sales assistant: a Cloudflare Worker named `learn-mcp-step-01` that serves two tools, `greet` and `get_time`, over Streamable HTTP at `/mcp`. The `createMcpHandler` handler is created once at module level because it holds no request data, while its factory `createServer()` builds a fresh `McpServer` and registers the tools on every request, so no state is shared between callers. Each tool has a Zod input and output schema, a model-facing description that says when to use it, correct annotations, and returns a short text reply plus `structuredContent`.
 
 ## How to run, test and deploy
 
@@ -50,12 +52,8 @@ npm run deploy
 https://learn-mcp-step-01.doha-iqbal-jahangir.workers.dev/mcp
 ```
 
-## Practice answers
-
-Practice:
-
 ## Reflection
 
-- What I learned: <your own words>
-- What was hard and how I got past it: <your own words>
-- What I will learn next on my own: <your own words>
+- What I learned: how a remote MCP server works end to end — two tools on a fresh `McpServer` per request, served at `/mcp` by `createMcpHandler` on Cloudflare Workers, and connected to Claude and ChatGPT by URL.
+- What was hard and how I got past it: `cf workers types` kept failing with `write EOF`; we traced it to `workerd.exe` crashing because the Microsoft Visual C++ Redistributable was missing, installed it, and the typecheck passed. The first deploy also needed a `workers.dev` subdomain, which I registered in the Cloudflare dashboard.
+- What I will learn next on my own: how to design tool names, descriptions and input schemas so the model picks the right tool and passes the right arguments.
